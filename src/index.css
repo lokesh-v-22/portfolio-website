@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS custom properties (dark = default) ─── */
+:root {
+  --bg:           #050810;
+  --bg-card:      rgba(5,8,16,0.7);
+  --bg-glass:     rgba(255,255,255,0.04);
+  --border:       rgba(255,255,255,0.08);
+  --border-card:  rgba(255,255,255,0.06);
+  --text-base:    #f1f5f9;
+  --text-muted:   #94a3b8;
+  --text-faint:   #475569;
+  --scrollbar-bg: #050810;
+  --scrollbar-thumb: #1e3a5f;
+  --orb-cyan:     rgba(56,189,248,0.18);
+  --orb-violet:   rgba(139,92,246,0.15);
+  --orb-pink:     rgba(236,72,153,0.12);
+  --cursor-glow:  rgba(56,189,248,0.08);
+  --input-bg:     rgba(255,255,255,0.05);
+  --input-border: rgba(255,255,255,0.1);
+  --dot-grid:     rgba(255,255,255,0.8);
+}
+
+/* ─── Light theme overrides ─── */
+body.light {
+  --bg:           #f0f4f8;
+  --bg-card:      rgba(255,255,255,0.85);
+  --bg-glass:     rgba(255,255,255,0.65);
+  --border:       rgba(0,0,0,0.08);
+  --border-card:  rgba(0,0,0,0.07);
+  --text-base:    #0f172a;
+  --text-muted:   #475569;
+  --text-faint:   #94a3b8;
+  --scrollbar-bg: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+  --orb-cyan:     rgba(14,165,233,0.12);
+  --orb-violet:   rgba(109,40,217,0.08);
+  --orb-pink:     rgba(219,39,119,0.07);
+  --cursor-glow:  rgba(14,165,233,0.05);
+  --input-bg:     rgba(0,0,0,0.04);
+  --input-border: rgba(0,0,0,0.12);
+  --dot-grid:     rgba(0,0,0,0.6);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-base);
+    @apply antialiased overflow-x-hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection { @apply bg-cyan-500/30 text-cyan-100; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 99px; }
+
+/* ─── Typography ─── */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ─── Gradients & Colors ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass helpers (use CSS vars so they react to theme) ─── */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.glass-dark {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-card);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ─── Light-mode text helpers ─── */
+.t-base  { color: var(--text-base);  transition: color 0.35s ease; }
+.t-muted { color: var(--text-muted); transition: color 0.35s ease; }
+.t-faint { color: var(--text-faint); transition: color 0.35s ease; }
+
+/* Light mode: text-white → dark text, text-neutral-* → light-mode equivalents */
+body.light .lm-heading  { color: #0f172a !important; }
+body.light .lm-sub      { color: #475569 !important; }
+body.light .lm-card-text { color: #1e293b !important; }
+
+/* ─── Card hover ─── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(56,189,248,0.12);
+  border-color: rgba(56,189,248,0.25);
+}
+body.light .card-hover:hover {
+  box-shadow: 0 20px 60px rgba(14,165,233,0.10);
+  border-color: rgba(14,165,233,0.30);
+}
+
+/* ─── Page transitions ─── */
+@keyframes pageIn  { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pageOut { from { opacity: 1; transform: translateY(0); }    to { opacity: 0; transform: translateY(-24px); } }
+.page-enter { animation: pageIn  0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+.page-exit  { animation: pageOut 0.3s ease forwards; }
+
+/* ─── Misc animations ─── */
+@keyframes float        { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-10px); } }
+@keyframes spinSlow     { to { transform: rotate(360deg); } }
+@keyframes blink        { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(30px);  } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn      { from { opacity: 0; transform: scale(0.92); }       to { opacity: 1; transform: scale(1); } }
+@keyframes fadeUp       { from { opacity: 0; transform: translateY(20px); }  to { opacity: 1; transform: translateY(0); } }
+@keyframes orbit        { from { transform: rotate(0deg) translateX(120px) rotate(0deg); } to { transform: rotate(360deg) translateX(120px) rotate(-360deg); } }
+@keyframes pulseGlow    { 0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.4); } 50% { box-shadow: 0 0 0 12px rgba(56,189,248,0); } }
+@keyframes themeSwitch  { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(0.8); } 100% { transform: rotate(360deg) scale(1); } }
+
+.animate-float       { animation: float        4s   ease-in-out infinite; }
+.animate-spin-slow   { animation: spinSlow     12s  linear    infinite; }
+.animate-blink       { animation: blink        1s   step-end  infinite; }
+.animate-slide-left  { animation: slideInLeft  0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-slide-right { animation: slideInRight 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-scale-in    { animation: scaleIn      0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-fade-up     { animation: fadeUp       0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-pulse-glow  { animation: pulseGlow    2.5s ease-in-out infinite; }
+.animate-theme       { animation: themeSwitch  0.5s ease; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* ─── Glow orbs ─── */
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.orb-cyan   { background: radial-gradient(circle, var(--orb-cyan)   0%, transparent 70%); }
+.orb-violet { background: radial-gradient(circle, var(--orb-violet) 0%, transparent 70%); }
+.orb-pink   { background: radial-gradient(circle, var(--orb-pink)   0%, transparent 70%); }
+
+/* ─── Nav active dot ─── */
+.nav-dot::after {
+  content: ''; display: block; width: 4px; height: 4px; border-radius: 50%;
+  background: #38bdf8; margin: 3px auto 0; transform: scale(0); transition: transform 0.2s;
+}
+.nav-dot.active::after { transform: scale(1); }
+
+/* ─── Theme toggle button ─── */
+.theme-toggle {
+  width: 44px; height: 24px; border-radius: 12px; position: relative;
+  cursor: pointer; transition: background 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+body.light .theme-toggle {
+  background: rgba(14,165,233,0.15);
+  border-color: rgba(14,165,233,0.3);
+}
+.theme-toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #94a3b8;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+body.light .theme-toggle-knob {
+  transform: translateX(20px);
+  background: #0ea5e9;
+}
+
+/* ─── Cursor glow ─── */
+.cursor-glow {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--cursor-glow) 0%, transparent 70%);
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s ease, top 0.12s ease;
+}
+
+/* ─── Light mode: input fields ─── */
+body.light input,
+body.light textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: #0f172a !important;
+}
+body.light input::placeholder,
+body.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* ─── Light mode: skill bar track ─── */
+body.light .skill-track { background: rgba(0,0,0,0.08) !important; }
+
+/* ─── Light mode: page bg covers ─── */
+body.light { background-color: #f0f4f8; }
